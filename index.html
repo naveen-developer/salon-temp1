@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Glamour Lounge | Premium Beauty Salon</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fffaf7;
+      color: #4a3b2c;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Color variables */
+    :root {
+      --gold: #d4af7a;
+      --gold-dark: #b88b4a;
+      --beige: #faf3e8;
+      --pink-light: #fff0f0;
+      --pink-soft: #fde4e4;
+      --brown-dark: #4a3b2c;
+      --brown-light: #7d6b54;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.05);
+      --shadow-hover: 0 20px 35px rgba(0,0,0,0.1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--beige);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 250, 247, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--brown-dark);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--brown-dark);
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--brown-dark);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      padding: 12px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(212, 175, 122, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212, 175, 122, 0.4);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      box-shadow: 0 5px 15px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover {
+      background: #20b859;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(250, 243, 232, 0.9), rgba(255, 240, 240, 0.85)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      margin-top: 70px;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--brown-dark);
+      margin-bottom: 0.5rem;
+    }
+    .hero .tagline {
+      font-size: 1.3rem;
+      color: var(--gold-dark);
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #6b5a48;
+      margin-bottom: 2rem;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 5rem 5%;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      color: var(--brown-dark);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.8rem auto 0;
+    }
+
+    /* Services Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+    .service-card i {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--brown-dark);
+    }
+    .service-card p {
+      color: #8b7a66;
+      font-size: 0.9rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      padding: 1rem;
+      transform: translateY(100%);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    /* Testimonials */
+    .testimonials-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+    .testimonial-card:hover {
+      transform: scale(1.02);
+    }
+    .stars {
+      color: #ffc107;
+      margin-bottom: 1rem;
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: #5e4e3c;
+    }
+    .customer-name {
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .why-item {
+      padding: 1.5rem;
+    }
+    .why-item i {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .why-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* WhatsApp Booking Section */
+    .whatsapp-section {
+      text-align: center;
+      background: linear-gradient(135deg, var(--pink-light), var(--beige));
+      border-radius: 40px;
+      margin: 2rem 5% 0;
+      padding: 3rem;
+    }
+    .whatsapp-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .btn-large {
+      padding: 16px 48px;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .contact-info {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .contact-info i {
+      color: var(--gold);
+      width: 30px;
+      margin-right: 10px;
+    }
+    .contact-info p {
+      margin: 1rem 0;
+    }
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      height: 300px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c241a;
+      color: #e0d6cc;
+      padding: 3rem 5% 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .social-icons a {
+      color: #e0d6cc;
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: 0.3s;
+    }
+    .social-icons a:hover {
+      color: var(--gold);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-icon {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: white;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 1.5rem;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero .tagline {
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .whatsapp-section h2 {
+        font-size: 1.8rem;
+      }
+      .btn-large {
+        padding: 12px 32px;
+        font-size: 1rem;
+      }
+    }
+
+    /* animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .service-card, .testimonial-card, .gallery-item {
+      animation: fadeUp 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GLAMOUR <span>LOUNGE</span></div>
+  <div class="menu-icon" id="menuIcon">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>GLAMOUR LOUNGE</h1>
+    <div class="tagline">Where Beauty Meets Elegance</div>
+    <p>Professional Hair & Beauty Services | Premium Styling | Luxurious Experience</p>
+    <a href="#whatsapp-book" class="btn-primary" id="heroBookBtn">Book Appointment on WhatsApp</a>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+  <h2 class="section-title">Our Signature Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <i class="fas fa-cut"></i>
+      <h3>Haircut & Styling</h3>
+      <p>Trendy cuts, precision styling & personalized looks</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-spa"></i>
+      <h3>Hair Spa</h3>
+      <p>Nourishing treatments for healthy, shiny hair</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-smile"></i>
+      <h3>Facial & Skin Care</h3>
+      <p>Glow-boosting facials & deep cleansing</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-magic"></i>
+      <h3>Professional Makeup</h3>
+      <p>Bridal, party & editorial makeup looks</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-user-tie"></i>
+      <h3>Beard Styling</h3>
+      <p>Shaping, trimming & grooming for gentlemen</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-hand-sparkles"></i>
+      <h3>Manicure & Pedicure</h3>
+      <p>Pampering hand & foot care treatments</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" style="background: var(--pink-light);">
+  <h2 class="section-title">Our Work Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hair Styling">
+      <div class="gallery-overlay">✨ Hair Makeover</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bridal Makeup">
+      <div class="gallery-overlay">💄 Bridal Glam</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Haircut">
+      <div class="gallery-overlay">✂️ Precision Cut</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Facial">
+      <div class="gallery-overlay">🌸 Radiant Skin</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Beard Styling">
+      <div class="gallery-overlay">🧔 Perfect Beard</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Makeup">
+      <div class="gallery-overlay">💖 Party Makeup</div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials">
+  <h2 class="section-title">Client Love</h2>
+  <div class="testimonials-container">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Absolutely stunning service! The hairstylist understood exactly what I wanted. The ambiance is so luxurious and relaxing. Highly recommend!"</p>
+      <div class="customer-name">— Priya Sharma</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Best salon experience in town. Their bridal makeup was flawless and lasted all day. Professional team and premium products used."</p>
+      <div class="customer-name">— Sneha Mehta</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Amazing beard styling! The barbers are skilled and the hygiene standards are top-notch. My go-to grooming place."</p>
+      <div class="customer-name">— Rahul Verma</div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="background: var(--beige);">
+  <h2 class="section-title">Why Choose Us</h2>
+  <div class="why-grid">
+    <div class="why-item"><i class="fas fa-star-of-life"></i><h4>Experienced Stylists</h4><p>10+ years of expertise in beauty & grooming</p></div>
+    <div class="why-item"><i class="fas fa-hand-holding-heart"></i><h4>Hygienic Environment</h4><p>Sterilized tools & clean premium space</p></div>
+    <div class="why-item"><i class="fas fa-tag"></i><h4>Affordable Pricing</h4><p>Luxury services at honest rates</p></div>
+    <div class="why-item"><i class="fas fa-leaf"></i><h4>Premium Products</h4><p>Only high-end, skin-safe brands</p></div>
+  </div>
+</section>
+
+<!-- WhatsApp Booking Section -->
+<section id="whatsapp-book" class="whatsapp-section">
+  <h2>✨ Book Your Glam Session ✨</h2>
+  <p>Click below to chat with us on WhatsApp and reserve your appointment instantly.</p>
+  <a href="#" id="whatsappBookBtn" class="btn-primary btn-whatsapp btn-large">
+    <i class="fab fa-whatsapp"></i> Book on WhatsApp
+  </a>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2 class="section-title">Visit Us</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> 123, Luxury Avenue, Andheri West, Mumbai - 400053</p>
+      <p><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> <a href="tel:+919876543210" style="color:var(--gold-dark); text-decoration:none;">+91 98765 43210</a></p>
+      <p><i class="far fa-clock"></i> <strong>Working Hours:</strong><br>Mon-Sat: 10:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 6:00 PM</p>
+    </div>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.8291919933886!2d72.82280931490167!3d19.11792668705467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9e7a7f5b6b3%3A0x3d7c5b8c2f2b5b9d!2sAndheri%20West%2C%20Mumbai!5e0!3m2!1sen!2sin!4v1645000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div>
+      <h3 style="font-family: 'Cormorant Garamond';">GLAMOUR LOUNGE</h3>
+      <p style="margin-top:10px;">Redefining beauty with elegance</p>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div>
+      <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; 2025 Glamour Lounge. All rights reserved. | Beauty & Style Redefined
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuIcon = document.getElementById('menuIcon');
+  const navLinks = document.getElementById('navLinks');
+  menuIcon.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // WhatsApp booking function: predefined message "Hi, I want to book a salon appointment."
+  const whatsappNumber = "919876543210"; // Replace with actual salon WhatsApp number (without +)
+  const defaultMessage = "Hi, I want to book a salon appointment.";
+  
+  function openWhatsApp() {
+    const encodedMsg = encodeURIComponent(defaultMessage);
+    const waUrl = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  }
+  
+  // Attach to both buttons
+  const heroBtn = document.getElementById('heroBookBtn');
+  const whatsappBtn = document.getElementById('whatsappBookBtn');
+  
+  if (heroBtn) heroBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openWhatsApp();
+  });
+  if (whatsappBtn) whatsappBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openWhatsApp();
+  });
+  
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // small animation on load
+  window.addEventListener('load', () => {
+    document.body.style.opacity = '1';
+  });
+</script>
+</body>
+</html>
